@@ -88,4 +88,25 @@ public class Queue<E> implements QueueInterface<E>
         }
         return element;
     }
+    
+    /**
+     * Returns a String representing the contents of the queue, separated by a single space. 
+     * If the queue is empty, returns the empty string.
+     * 
+     * @returns a String representing the contents of the queue, separated by a single space. 
+     */
+    public String toString() {
+        StringBuffer sb = new StringBuffer();
+        Node finger = head;
+        if(finger != null) {
+            sb.append(finger.value);
+            finger = finger.next;
+        }
+        while(finger != null) {
+            sb.append(" ");
+            sb.append(finger.value);
+            finger = finger.next;
+        }
+        return sb.toString();
+    }
 }
