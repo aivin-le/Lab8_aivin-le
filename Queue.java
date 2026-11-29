@@ -53,8 +53,13 @@ public class Queue<E> implements QueueInterface<E>
         return null;
     }
     
+    /**
+     * Returns true if there are no elements in teh queue and false otherwise.
+     * 
+     * @return true if there are no elements in teh queue and false otherwise.
+     */
     public boolean isEmpty() {
-        return false;
+        return head != null;
     }
     
     public void clear() {
