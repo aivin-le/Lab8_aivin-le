@@ -1,8 +1,8 @@
 /**
  * Implements a generic queue.
  * 
- * @author (names)
- * @version (date)
+ * @author Aivin Le
+ * @version Modified November 29th, 2026.
  */
 public class Queue<E> implements QueueInterface<E>
 {
@@ -62,8 +62,12 @@ public class Queue<E> implements QueueInterface<E>
         return head != null;
     }
     
+    /**
+     * Removes all elements from the queue.
+     */
     public void clear() {
-        //
+        head = null;
+        tail = null;
     }
     
     public E dequeue() {
