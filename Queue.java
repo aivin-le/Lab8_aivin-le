@@ -29,6 +29,11 @@ public class Queue<E> implements QueueInterface<E>
         tail = null;
     }
     
+    /**
+     * Adds an element to the end of the queue.
+     * 
+     * @param element the element to add to the end of the queue.
+     */
     public void enqueue(E element) {
         if(head == null) {
             head = new Node(element, null);
@@ -38,7 +43,13 @@ public class Queue<E> implements QueueInterface<E>
         }
     }
     
+    /**
+     * Returns the element at the front of the queue without removing it.
+     * 
+     * @return element at the front of the queue.
+     */
     public E getFront() {
+        if(head != null) return head.value;
         return null;
     }
     
