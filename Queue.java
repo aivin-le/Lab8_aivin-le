@@ -40,6 +40,8 @@ public class Queue<E> implements QueueInterface<E>
             tail = head;
         } else{
             tail.next = new Node(element, null);
+            tail.next.previous = tail;
+            tail = tail.next;
         }
     }
     
@@ -54,12 +56,12 @@ public class Queue<E> implements QueueInterface<E>
     }
     
     /**
-     * Returns true if there are no elements in teh queue and false otherwise.
+     * Returns true if there are no elements in the queue and false otherwise.
      * 
-     * @return true if there are no elements in teh queue and false otherwise.
+     * @return true if there are no elements in the queue and false otherwise.
      */
     public boolean isEmpty() {
-        return head != null;
+        return (head == null);
     }
     
     /**
@@ -70,7 +72,20 @@ public class Queue<E> implements QueueInterface<E>
         tail = null;
     }
     
+    /**
+     * Removes and returns the element from the front of the queue.
+     * 
+     * @return the element from the front of the queue.
+     */
     public E dequeue() {
-        return null;
+        E element = null;
+        if(head != null) {
+            element = head.value;
+            head = head.next;
+            if(head == null) {
+                tail = null;
+            }
+        }
+        return element;
     }
 }
